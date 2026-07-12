@@ -1,0 +1,333 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  GRIT FITNESS - Design System
+  Raw, Athletic, Resilient | Nike Training Club meets Gorpcore meets 90s Grunge
+  Dark moody base + Electric lime accents + High contrast typography
+*/
+
+@layer base {
+  :root {
+    /* Core palette - Deep blacks with electric lime */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 96%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 96%;
+
+    /* Electric lime as primary - the energy pop */
+    --primary: 82 100% 50%;
+    --primary-foreground: 0 0% 4%;
+
+    /* Raw concrete gray */
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 85%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 55%;
+
+    /* Accent - slightly warmer lime */
+    --accent: 75 85% 45%;
+    --accent-foreground: 0 0% 4%;
+
+    /* Destructive - Raw red */
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 15%;
+    --ring: 82 100% 50%;
+
+    --radius: 0rem;
+
+    /* Custom tokens for the gritty aesthetic */
+    --grit-dark: 0 0% 2%;
+    --grit-steel: 220 10% 20%;
+    --grit-concrete: 0 0% 25%;
+    --grit-smoke: 0 0% 40%;
+    --grit-ash: 0 0% 70%;
+    --grit-bone: 40 20% 92%;
+    
+    /* Neon variations */
+    --neon-lime: 82 100% 50%;
+    --neon-lime-glow: 82 100% 65%;
+    --neon-lime-dim: 82 60% 35%;
+
+    /* Gradients */
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 4%) 0%, hsl(0 0% 8%) 100%);
+    --gradient-grit: linear-gradient(135deg, hsl(0 0% 6%) 0%, hsl(0 0% 12%) 50%, hsl(0 0% 4%) 100%);
+    --gradient-neon: linear-gradient(135deg, hsl(82 100% 50%) 0%, hsl(75 85% 45%) 100%);
+    --gradient-fade-up: linear-gradient(to top, hsl(0 0% 4%) 0%, transparent 100%);
+    --gradient-fade-down: linear-gradient(to bottom, hsl(0 0% 4%) 0%, transparent 100%);
+
+    /* Typography scale */
+    --font-display: 'Bebas Neue', Impact, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    /* Shadows */
+    --shadow-glow: 0 0 30px hsl(82 100% 50% / 0.3);
+    --shadow-brutal: 8px 8px 0 hsl(0 0% 0%);
+    --shadow-soft: 0 20px 60px hsl(0 0% 0% / 0.5);
+
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 0 0% 85%;
+    --sidebar-primary: 82 100% 50%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 82 100% 50%;
+  }
+
+  .dark {
+    /* Already dark by default - this is for compatibility */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 96%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Display typography */
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  /* Selection styling */
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+}
+
+@layer components {
+  /* Grain overlay effect */
+  .grain-overlay {
+    position: relative;
+  }
+  
+  .grain-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: overlay;
+  }
+
+  /* Noise texture subtle */
+  .texture-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  /* Glow text effect */
+  .text-glow {
+    text-shadow: 0 0 40px hsl(var(--primary) / 0.6), 0 0 80px hsl(var(--primary) / 0.3);
+  }
+
+  /* Neon border glow */
+  .border-glow {
+    box-shadow: inset 0 0 0 1px hsl(var(--primary)), var(--shadow-glow);
+  }
+
+  /* Brutal button hover */
+  .btn-brutal {
+    transition: all 0.15s ease;
+  }
+  
+  .btn-brutal:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 hsl(var(--primary));
+  }
+
+  /* Scroll fade sections */
+  .scroll-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+
+  /* Asymmetric grid */
+  .grid-asymmetric {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2rem;
+  }
+
+  /* Diagonal clip */
+  .clip-diagonal {
+    clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%);
+  }
+
+  /* Skew container */
+  .skew-container {
+    transform: skewY(-3deg);
+  }
+  
+  .skew-container > * {
+    transform: skewY(3deg);
+  }
+
+  /* Marquee animation */
+  .marquee {
+    animation: marquee 30s linear infinite;
+  }
+  
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Reveal animation */
+  .reveal-up {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .reveal-up.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Stagger children */
+  .stagger-children > * {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  /* Image container with grain */
+  .img-grit {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .img-grit::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      hsl(0 0% 4% / 0.2) 50%,
+      hsl(0 0% 4% / 0.6) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Horizontal rule with glow */
+  .hr-glow {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      hsl(var(--primary) / 0.5),
+      hsl(var(--primary)),
+      hsl(var(--primary) / 0.5),
+      transparent
+    );
+    border: none;
+  }
+
+  /* Stats number styling */
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1;
+    background: linear-gradient(to bottom, hsl(var(--foreground)), hsl(var(--muted-foreground)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Link underline animation */
+  .link-underline {
+    position: relative;
+  }
+  
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: hsl(var(--primary));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+  }
+  
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@layer utilities {
+  /* Custom aspect ratios */
+  .aspect-cinematic {
+    aspect-ratio: 21/9;
+  }
+
+  .aspect-portrait {
+    aspect-ratio: 3/4;
+  }
+
+  /* Typography utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Backdrop blur strong */
+  .backdrop-strong {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Animate on scroll */
+  .animate-on-scroll {
+    animation-play-state: paused;
+  }
+  
+  .animate-on-scroll.in-view {
+    animation-play-state: running;
+  }
+}
